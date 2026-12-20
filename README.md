@@ -3,7 +3,7 @@
 A computer vision system that recognises 4 hand gestures from a photo: **rock**, **paper**, **scissors** and **thumbs_up**.
 We compare a **small CNN trained from scratch** with **ResNet18 transfer learning** in PyTorch, and show a **Gradio demo** for new photos and the webcam.
 
-Team: _Student 1_, _Student 2_ · Course: Machine Learning and CV Algorithms
+Team: Nur Islam Kubanychbekov, Asel · Course: Machine Learning and CV Algorithms
 
 ## Files
 | File | What it is |
