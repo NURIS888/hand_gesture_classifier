@@ -13,6 +13,7 @@ Team: _Student 1_, _Student 2_ · Course: Machine Learning and CV Algorithms
 | `REPORT.md` | The project report. |
 | `AI_LOG.md` | Log of how we used AI tools. |
 | `DEFENCE_CHEATSHEET.md` | Notes for the oral defence. |
+| `space/` | Demo app for Hugging Face Spaces or your own computer. |
 
 ## Data
 - **Own photos:** _N_ phone photos of our own hands, taken at home (_n_ per class), see `PHOTO_GUIDE.md`.
@@ -56,6 +57,39 @@ model.load_state_dict(ckpt['state_dict']); model.eval()
 |---|---|---|---|---|
 | Small CNN | | | 0.39 M | |
 | ResNet18 | | | 11.2 M | |
+
+## Demo link
+There are two ways to get a link to the demo. Both need the trained model, so train in Colab first.
+
+### Quick link (temporary, about 72 hours)
+Run the last Gradio cell in the notebook. It prints a public link like `https://xxxx.gradio.live`. Anyone can open it while the Colab session is running. Good for testing, not for submission.
+
+### Permanent link (free, Hugging Face Spaces)
+1. Make a free account at [huggingface.co](https://huggingface.co/join).
+2. Go to [huggingface.co/new-space](https://huggingface.co/new-space). Name it `hand-gesture-classifier`, choose **Gradio** as the SDK and the free **CPU basic** hardware, then click Create Space.
+3. In the Space open **Files → Add file → Upload files** and upload these 4 files:
+   - `space/app.py`
+   - `space/requirements.txt`
+   - `space/README.md`
+   - `resnet18.pth` (from `MyDrive/gesture_models/`; or `small_cnn.pth` if that model won)
+4. Wait 2–5 minutes while it builds. Your link is `https://huggingface.co/spaces/<your-username>/hand-gesture-classifier`.
+5. Put the link in this README and in the submission form.
+
+Run the demo on your own computer instead: put the model file in `space/`, then `pip install -r space/requirements.txt` and `python space/app.py`, and open `http://127.0.0.1:7860`.
+
+## Screen recording of the demo
+Record 1–2 minutes showing the demo working on **new** photos.
+
+**Windows:** open the demo in the browser and press **Win + Alt + R** to start and stop recording (Xbox Game Bar; if nothing happens, turn it on in Settings → Gaming → Xbox Game Bar). The video is saved in `Videos\Captures`. Game Bar records one app window only, so keep the browser window in front. On Windows 11 you can also use the Snipping Tool's video mode to record a chosen part of the screen.
+**Mac:** press **Cmd + Shift + 5** and choose "Record Selected Portion".
+
+Upload the video to YouTube as **Unlisted**, or to Google Drive with "Anyone with the link can view", and put the link in the submission form.
+
+What to show in the video:
+1. The app open (say the model name).
+2. Upload 3–4 new photos, one per gesture, and read out the predictions.
+3. Use the webcam to show each gesture live.
+4. Show one case where it fails (for example a thumb pointing at the camera) and say why.
 
 ## Requirements
 Everything is preinstalled in Colab except `gradio` and `pillow-heif`, which the first cell installs. To run locally: Python 3.10+, `torch torchvision opencv-python scikit-learn matplotlib pillow gradio pillow-heif`.
